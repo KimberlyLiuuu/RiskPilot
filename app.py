@@ -3385,7 +3385,7 @@ def app_page():
             pickable=False,
         )
 
-                deck = pdk.Deck(
+        deck = pdk.Deck(
             layers=[
                 scatter,
                 labels,
@@ -3413,7 +3413,7 @@ def app_page():
             deck,
             use_container_width=True,
         )
-        
+
         l1, l2, l3 = st.columns(3)
 
         l1.markdown(
