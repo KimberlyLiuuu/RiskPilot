@@ -3315,46 +3315,17 @@ def app_page():
         )
 
         # ----------------------------------------------------
-        # Build hover content
-        # ----------------------------------------------------
+# Build hover content
+# ----------------------------------------------------
 
-        project_lines = []
+        project_names = []
 
         for item in sorted_projects:
-
-            project_lines.append(
-                f'<div style="margin-bottom:4px;">'
-                f'<b>{item["name"]}</b>'
-                f'<br/>'
-                f'Risk: '
-                f'<span style="font-weight:600;">'
-                f'{item["risk"]}'
-                f'</span>'
-                f'</div>'
+            project_names.append(
+                f'{item["name"]} ({item["risk"]})'
             )
 
-        project_summary = "".join(
-            project_lines
-        )
-
-        map_rows.append({
-            "city": location_data["city"],
-            "country": location_data["country"],
-            "latitude": location_data["latitude"],
-            "longitude": location_data["longitude"],
-            "risk": highest_risk,
-            "project_count": len(location_projects),
-            "project_summary": project_summary,
-            "radius": risk_radii.get(
-                highest_risk,
-                18000,
-            ),
-            "color": risk_colors.get(
-                highest_risk,
-                [100, 116, 139, 220],
-            ),
-        })
-
+        project_list = " | ".join(project_names)
     # --------------------------------------------------------
     # Draw map
     # --------------------------------------------------------
@@ -3414,7 +3385,7 @@ def app_page():
             pickable=False,
         )
 
-        deck = pdk.Deck(
+                deck = pdk.Deck(
             layers=[
                 scatter,
                 labels,
@@ -3425,45 +3396,15 @@ def app_page():
                 zoom=1.1,
             ),
             tooltip={
-                "html": (
-                    "<div style='"
-                    "font-family:Arial,sans-serif;"
-                    "padding:4px;"
-                    "min-width:240px;"
-                    "'>"
-                    
-                    "<div style='"
-                    "font-size:17px;"
-                    "font-weight:700;"
-                    "margin-bottom:3px;"
-                    "'>"
-                    "{city}, {country}"
-                    "</div>"
-
-                    "<div style='"
-                    "font-size:14px;"
-                    "margin-bottom:8px;"
-                    "'>"
-                    "<b>Highest Risk:</b> "
-                    "{risk}"
-                    "</div>"
-
-                    "<div style='"
-                    "font-size:14px;"
-                    "font-weight:600;"
-                    "margin-bottom:6px;"
-                    "'>"
+                "text": (
+                    "{city}, {country}\n\n"
+                    "Highest Risk: {risk}\n"
                     "{project_count} Project(s)"
-                    "</div>"
-
-                    "{project_summary}"
-
-                    "</div>"
                 ),
                 "style": {
                     "backgroundColor": "white",
                     "color": "#111827",
-                    "fontSize": "13px",
+                    "fontSize": "14px",
                 },
             },
         )
@@ -3472,7 +3413,7 @@ def app_page():
             deck,
             use_container_width=True,
         )
-
+        
         l1, l2, l3 = st.columns(3)
 
         l1.markdown(
