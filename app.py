@@ -3315,8 +3315,8 @@ def app_page():
         )
 
         # ----------------------------------------------------
-# Build hover content
-# ----------------------------------------------------
+        # Build project summary
+        # ----------------------------------------------------
 
         project_names = []
 
@@ -3326,6 +3326,28 @@ def app_page():
             )
 
         project_list = " | ".join(project_names)
+
+        # ----------------------------------------------------
+        # Add location to map
+        # ----------------------------------------------------
+
+        map_rows.append({
+            "city": location_data["city"],
+            "country": location_data["country"],
+            "latitude": location_data["latitude"],
+            "longitude": location_data["longitude"],
+            "risk": highest_risk,
+            "project_count": len(location_projects),
+            "project_list": project_list,
+            "radius": risk_radii.get(
+                highest_risk,
+                18000,
+            ),
+            "color": risk_colors.get(
+                highest_risk,
+                [100, 116, 139, 220],
+            ),
+        })
     # --------------------------------------------------------
     # Draw map
     # --------------------------------------------------------
@@ -3396,11 +3418,12 @@ def app_page():
                 zoom=1.1,
             ),
             tooltip={
-                "text": (
-                    "{city}, {country}\n\n"
-                    "Highest Risk: {risk}\n"
-                    "{project_count} Project(s)"
-                ),
+    "text": (
+        "{city}, {country}\n\n"
+        "Highest Risk: {risk}\n"
+        "{project_count} Project(s)\n\n"
+        "{project_list}"
+    ),
                 "style": {
                     "backgroundColor": "white",
                     "color": "#111827",
