@@ -1,0 +1,9 @@
+streamlit
+requests
+pandas
+pydeck
+pycountry
+python-dotenv
+numpy
+openai
+python-docx
